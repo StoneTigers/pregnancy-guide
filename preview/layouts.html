@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>화면 배치 샘플 (20주)</title>
+<style>
+:root{--bg:#FBF7F0;--card:#fff;--line:#EDE5DA;--ink:#2E2A26;--sub:#7A7068;--sage:#5E7F67;--sageS:#E8F0EA;--coral:#D9694F;--coralS:#FBE9E3;--beige:#F7F2EA}
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR','Noto Sans JP',system-ui,sans-serif;background:#EFE9E0;color:var(--ink)}
+.top{position:sticky;top:0;z-index:9;background:#EFE9E0;padding:12px 14px 8px}
+.top h1{font-size:16px;margin:0 0 4px}.top p{font-size:12px;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.pick{display:flex;gap:6px}.pick button{flex:1;border:0;border-radius:999px;height:40px;font-weight:700;font-size:13px;background:#fff;color:var(--sub)}
+.pick button.on{background:var(--sage);color:#fff}
+.wrap{display:flex;gap:24px;justify-content:center;padding:8px 10px 40px;flex-wrap:wrap}
+.phone{width:375px;max-width:100%;height:760px;background:var(--bg);border-radius:32px;border:8px solid #2E2A26;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.label{font-size:13px;font-weight:800;text-align:center;margin:0 0 6px}.cap{font-size:12px;color:var(--sub);max-width:375px;margin:6px auto 0;line-height:1.55}
+@media(max-width:820px){.col{display:none}.col.on{display:block}.phone{height:calc(100vh - 190px);min-height:560px;border-width:0;border-radius:18px}}
+.hdr{padding:10px 14px 8px;border-bottom:1px solid var(--line);background:rgba(251,247,240,.96)}
+.hdr .row{display:flex;align-items:center;gap:8px}.wk{font-size:20px;font-weight:800}.mo{font-size:12px;color:var(--sub)}
+.weeks{display:flex;gap:6px;margin-top:8px;overflow:hidden}.weeks span{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--sub);border:1px dashed #D9CFC2}
+.weeks span.on{background:var(--coral);color:#fff;border:0;font-weight:800}
+.body{flex:1;overflow-y:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:10px}
+.h{font-size:15px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+ul{margin:0;padding:0;list-style:none}li{font-size:14px;line-height:1.6;padding:3px 0 3px 14px;position:relative}li:before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.task{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}.task:first-child{border-top:0}
+.box{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid #B9CDBE;background:#fff;margin-top:2px}.papa .box{border-color:#E9B3A6}
+.why{font-size:12px;color:#5E564D;background:var(--beige);border-radius:10px;padding:4px 8px;margin-top:4px}.why b{color:var(--sage)}
+.flag{background:#FFF8F5;border-color:var(--coral)}.flag li:before{background:var(--coral)}
+.big{font-size:30px;font-weight:800}.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sageS);color:var(--sage)}
+.src{font-size:12px;color:var(--sub);text-align:center;padding:8px}
+/* A: tabs */
+.tabs{display:flex;gap:4px;padding:8px 12px 0;background:var(--bg)}.tabs button{flex:1;border:0;border-radius:14px 14px 0 0;padding:9px 0;font-size:13px;font-weight:700;background:transparent;color:var(--sub);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--sage)}.tabs button.p.on{border-bottom-color:var(--coral)}
+/* B: dashboard */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;text-align:left;font:inherit;color:inherit;min-height:112px}
+.tile .t{font-size:12px;font-weight:800;color:var(--sub)}.tile .v{font-size:22px;font-weight:800;margin-top:4px}.tile .s{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.4}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage);width:0}
+.sheet{position:absolute;inset:0;z-index:5;background:rgba(46,42,38,.35);display:none;align-items:flex-end}.sheet.on{display:flex}.sheet .in{background:var(--bg);width:100%;max-height:78%;overflow-y:auto;border-radius:24px 24px 0 0;padding:14px}
+.sheet .x{float:right;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:16px}
+/* C: swipe */
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:12px;flex:1;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 88%;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;overflow-y:auto}
+.dots{display:flex;justify-content:center;gap:6px;padding:0 0 10px}.dots i{width:7px;height:7px;border-radius:50%;background:#D9CFC2}.dots i.on{background:var(--sage);width:18px;border-radius:9px}
+.mic{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(94,127,103,.4)}
+</style></head><body>
+<div class="top"><h1>화면 배치 샘플 3가지 · 임신 20주 기준</h1>
+<p>실제 앱은 아직 그대로예요. 마음에 드는 걸 골라 주시면 그 방식으로 바꿀게요. 휴대폰에선 아래 버튼으로 바꿔 보세요.</p>
+<div class="pick"><button data-c="0" class="on">A 섹션 탭</button><button data-c="1">B 한눈 요약판</button><button data-c="2">C 옆으로 넘기기</button></div></div>
+<div class="wrap" id="wrap"></div>
+<script>
+const D={"week": 20, "size": ["25.6cm", "バナナ", "바나나"], "efw": [247, 294, 341], "wimg": "500ml 생수병의 약 60% 무게", "baby": ["바나나만 해요(이번 주부터 머리~발끝으로 재요).", "하얀 크림 같은 태지가 양수 속에서 피부를 보호해요.", "차고 돌고 손가락을 빨아요. 태어난 뒤를 위한 연습이에요."], "body": ["임신의 반환점이에요.", "밤에 종아리에 갑자기 쥐가 날 수 있어요. 발끝을 발목 쪽으로 당기면 풀려요."], "wife": [{"t": "낮에 몸을 움직이고 발목 운동하기", "why": "밤에 다리 쥐 나는 걸 줄이는 데 도움이 돼요."}, {"t": "채소·버섯·해조류 부찬을 매 끼니 한 접시", "why": "부찬은 비타민·미네랄의 중요한 공급원이기 때문이에요."}, {"t": "유제품·작은 생선·콩 제품으로 칼슘", "why": "칼슘은 부족해지기 쉬워 유제품 등으로 챙기도록 권장되기 때문이에요."}], "papa": [{"t": "다리에 쥐가 나면 발끝을 천천히 당기고 종아리 문질러 주기", "why": "그러면 쥐가 풀리니까요."}, {"t": "밑반찬 한 가지 만들어 두기", "why": "부찬은 비타민·미네랄의 중요한 공급원이기 때문이에요."}, {"t": "우유·요거트·두부 사 두기", "why": "칼슘은 부족해지기 쉬워 유제품 등으로 챙기도록 권장되기 때문이에요."}], "flags": ["출혈이나 복통(절박유산 신호로 제시됨)", "넘어지는 등 배를 부딪친 뒤의 배 통증·뭉침, 출혈, 태동 감소(상위태반조기박리 증상으로 제시됨)"], "study": [{"t": "걷기만 해도 임신성 당뇨가 줄었다(2018)", "b": "106개 연구, 27만 명 이상을 모은 분석. 운동만 한 그룹은 임신성 당뇨가 약 38%, 임신성 고혈압이 약 39%, 전자간증이 약 41% 덜 생겼습니다. 효과를 보려면 빠르게 걷기 주 140분 정도가 필요했습니다."}, {"t": "초음파 체중은 ±10% 오차가 있다", "b": "추정 체중엔 ±10% 정도 오차가 있어, 2000g으로 나와도 실제로는 1800~2200g일 수 있습니다. 앱이 '보통 범위'를 함께 보여 주는 이유입니다. 기준값은 2026년 3월 공시된 JSUM 2025를 씁니다."}]};
+const hdr=`<div class="hdr"><div class="row"><span class="wk">임신 ${D.week}주</span><span class="mo">6개월 · 중기</span><span style="margin-left:auto" class="chip">日本語/한국어</span></div>
+<div class="weeks">${[17,18,19,20,21,22,23,24].map(w=>`<span class="${w==20?'on':''}">${w}</span>`).join('')}</div></div>`;
+const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const T=(a,p)=>`<div class="${p?'papa':''}">${a.map(x=>`<div class="task"><span class="box" onclick="this.style.background=this.style.background?'':'${p?'#D9694F':'#5E7F67'}'"></span><div><div style="font-size:14px;line-height:1.55">${x.t}</div>${x.why?`<div class="why"><b>왜?</b> ${x.why}</div>`:''}</div></div>`).join('')}</div>`;
+const baby=`<div style="display:flex;gap:16px;align-items:flex-end;margin-bottom:6px"><div><div class="chip">키</div><div class="big">${D.size[0]}</div><div style="font-size:12px;color:var(--sub)">${D.size[2]}만 해요</div></div><div><div class="chip">몸무게</div><div class="big">${D.efw[1]}g</div><div style="font-size:12px;color:var(--sub)">${D.wimg}</div></div></div>${L(D.baby)}`;
+const flags=`<div class="card flag"><div class="h" style="color:#8E3524">🩺 이 시기 병원 신호</div>${L(D.flags)}</div>`;
+const study=D.study.map(s=>`<div style="background:var(--beige);border-radius:14px;padding:10px;margin-top:8px"><b style="font-size:14px">${s.t}</b><div style="font-size:13px;line-height:1.6;margin-top:4px">${s.b}</div></div>`).join('');
+const src=`<div class="src">📖 부록: 이 페이지의 출처·근거 (9) ▾</div>`;
+const sec={baby:['👶 아기',baby],body:['🤍 엄마 몸',L(D.body)],wife:['✅ 아내가 할 일',T(D.wife)],papa:['🤝 남편이 할 일',T(D.papa,1)],more:['📚 더 알기',study],flags:['🩺 이 시기 병원 신호',L(D.flags)]};
+
+// A: tabs
+const A=`<div class="phone">${hdr}<div class="tabs" id="ta">${[['baby','아기'],['body','엄마 몸'],['wife','아내'],['papa','남편','p'],['more','더 알기']].map((t,i)=>`<button class="${t[2]||''} ${i==0?'on':''}" data-s="${t[0]}">${t[1]}</button>`).join('')}</div>
+<div class="body" id="ba"></div><div class="mic">🎤</div></div>`;
+// B: dashboard
+const B=`<div class="phone">${hdr}<div class="body">${flags.replace('card flag','card flag" style="padding:10px 14px').replace(L(D.flags),`<div style="font-size:13px">${D.flags.length}개 · 출혈·복통, 넘어져 배를 부딪친 뒤 통증 등 <u data-o="flags" style="cursor:pointer">보기</u></div>`)}
+<div class="grid">
+<button class="tile" data-o="baby"><div class="t">👶 아기</div><div class="v">${D.size[0]}</div><div class="s">${D.size[2]}만 · ${D.efw[1]}g<br>태지가 피부를 보호해요</div></button>
+<button class="tile" data-o="body"><div class="t">🤍 엄마 몸</div><div class="v" style="font-size:16px">반환점</div><div class="s">밤에 종아리 쥐가 날 수 있어요</div></button>
+<button class="tile" data-o="wife"><div class="t">✅ 아내가 할 일</div><div class="v">0/${D.wife.length}</div><div class="s">${D.wife[0].t}</div><div class="bar"><i></i></div></button>
+<button class="tile" data-o="papa"><div class="t">🤝 남편이 할 일</div><div class="v">0/${D.papa.length}</div><div class="s">${D.papa[0].t.slice(0,22)}…</div><div class="bar"><i style="background:var(--coral)"></i></div></button>
+</div>
+<div class="card" style="margin-top:10px"><div class="h">🏃 이번 주 운동 <span style="margin-left:auto;font-size:13px;color:var(--sub)">0 / 150분</span></div><div class="bar"><i></i></div></div>
+<button class="tile" data-o="more" style="width:100%;min-height:0"><div class="t">📚 더 알기 · 연구 이야기 ${D.study.length}개</div></button>
+${src}</div>
+<div class="sheet" id="sb"><div class="in"><button class="x" onclick="this.closest('.sheet').classList.remove('on')">✕</button><div id="sbc"></div></div></div><div class="mic">🎤</div></div>`;
+// C: swipe
+const order=['baby','body','wife','papa','more'];
+const C=`<div class="phone">${hdr}<div style="padding:10px 12px 0">${flags.replace('card flag','card flag" style="margin:0;padding:10px 14px').replace(L(D.flags),`<div style="font-size:13px">출혈·복통, 넘어져 배를 부딪친 뒤 통증·뭉침 → 바로 연락</div>`)}</div>
+<div class="rail" id="rc">${order.map(k=>`<section class="slide"><div class="h" style="font-size:17px">${sec[k][0]}</div>${sec[k][1]}</section>`).join('')}</div>
+<div class="dots" id="dc">${order.map((k,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><div style="height:70px"></div><div class="mic">🎤</div></div>`;
+
+const caps=['아기 / 엄마 몸 / 아내 / 남편 / 더 알기를 탭으로 나눠 한 번에 한 섹션만 보여요. 스크롤이 가장 짧고, 원하는 곳으로 바로 이동해요.',
+'첫 화면에 이번 주 핵심만 4칸으로 요약해요(키·몸무게, 몸 변화, 할 일 진행률). 칸을 누르면 자세한 내용이 아래에서 올라와요. 한눈에 보기엔 가장 좋아요.',
+'섹션을 카드로 만들어 옆으로 넘겨요(인스타 스토리처럼). 위아래는 주차 이동, 옆으로는 섹션 이동이라 손가락만으로 다 볼 수 있어요.'];
+const names=['A 섹션 탭','B 한눈 요약판 (추천)','C 옆으로 넘기기'];
+document.getElementById('wrap').innerHTML=[A,B,C].map((h,i)=>`<div class="col ${i==0?'on':''}"><p class="label">${names[i]}</p>${h}<p class="cap">${caps[i]}</p></div>`).join('');
+// A logic
+const ba=document.getElementById('ba');const showA=k=>{ba.innerHTML=(k==='baby'?flags:'')+`<div class="card"><div class="h">${sec[k][0]}</div>${sec[k][1]}</div>`+(k==='more'?src:'');};
+showA('baby');document.querySelectorAll('#ta button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ta button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showA(b.dataset.s)});
+// B logic
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;document.getElementById('sbc').innerHTML=`<div class="h" style="font-size:17px">${sec[k][0]}</div>${sec[k][1]}`;document.getElementById('sb').classList.add('on')});
+// C logic
+const rc=document.getElementById('rc');rc.onscroll=()=>{const i=Math.round(rc.scrollLeft/(rc.firstElementChild.offsetWidth+10));document.querySelectorAll('#dc i').forEach((d,j)=>d.classList.toggle('on',i==j))};
+// picker
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pick button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.col').forEach((c,i)=>c.classList.toggle('on',i==b.dataset.c))});
+</script></body></html>

@@ -20,8 +20,9 @@
 2. **출처 없는 정보는 화면에 안 나온다.** 데이터 구조에서 출처(sources)가 필수이고, 비어 있으면 카드가 표시되지 않는다. 단, 출처 목록은 읽기 흐름을 방해하지 않도록 **본문에서 빼고 페이지 맨 아래 '부록'에 모은다**(v0.5.2). 본문엔 작은 번호 [1]만 남기고 부록 번호와 일치시킨다. 증상 가이드·질문 답변의 출처는 접힌 상태로 둔다.
 3. **위험 신호가 먼저.** 출혈·심한 복통/배 뭉침·파수·심한 두통/시야 이상·태동 감소는 음식·운동 안내보다 먼저 보여 준다.
 4. **출처 우선순위:** 일본 공식(후생노동성·어린이가정청·일본산과부인과학회/의회·국립성육의료연구센터) → 한국 공식(질병관리청 등) → 미국 공식(CDC·ACOG) → 동료평가 논문. 나라마다 기준이 다르면 **일본 기준을 앞에, 다른 나라는 '참고'로** 표시한다.
-5. **억지로 채우지 않는다.** 할 일은 일상에서 바로 할 수 있는 짧은 것만. 그 주에 할 게 없으면 비워 두고, 새로울 필요 없이 습관은 반복해도 된다.
-6. 진단·치료를 대신하지 않는다. 모든 화면에 "걱정되면 병원에 전화" 안내를 둔다.
+5. **가까운 연도의 근거를 우선한다.** 최근 약 10년 안의 가이드라인·통합분석(메타분석)을 먼저 쓴다. 오래된 연구는 지금 권고의 바탕일 때만 '시작이 된 연구'로 함께 적는다. 공식 지침(예: 후생노동성 수은 주의사항 2010 개정)은 연도가 오래됐어도 현재 유효한 최신판이면 쓴다.
+6. **억지로 채우지 않는다.** 할 일은 일상에서 바로 할 수 있는 짧은 것만. 그 주에 할 게 없으면 비워 두고, 새로울 필요 없이 습관은 반복해도 된다.
+7. 진단·치료를 대신하지 않는다. 모든 화면에 "걱정되면 병원에 전화" 안내를 둔다.
 
 ## 3. 지금까지 만든 기능 (v0.5)
 
@@ -143,8 +144,8 @@
 
 ## 6. 쉽게 읽는 학술 이야기
 
-**이야기 1. 엽산 한 알이 아기의 척추를 지켰다 (1991)**
-영국 의학연구위원회(MRC)가 7개 나라 33개 병원에서, 이전 임신에서 신경관 결손(척추·뇌가 덜 닫히는 기형)이 있었던 여성 1,817명을 무작위로 나눠 실험했습니다. 엽산을 먹은 그룹은 결손 위험이 **72% 낮았어요**(상대위험 0.28). 단, 이 연구는 고위험 여성에게 하루 4mg을 쓴 것이고, 일반 임산부 권장량은 하루 400μg(0.4mg)입니다. (A1)
+**이야기 1. 엽산으로 신경관 결손 약 70% 감소 (2015 통합분석 · 2023 권고)**
+무작위 시험 5개(7,391명)를 모은 코크란 리뷰(2015)에서 엽산을 먹은 사람은 신경관 결손 임신이 약 70%(위험비 0.31) 적었습니다. 2023년 미국 예방의학특별위원회(USPSTF)는 임신을 계획 중이거나 가능성이 있는 사람에게 하루 0.4~0.8mg을 A등급(가장 강한 권고)으로 권합니다. 출발점은 1991년 영국 MRC 시험(고위험 여성, 72% 감소)이고, 지금은 엽산 효과가 확립되어 위약과 비교하는 새 시험을 하기 어려워서 그 결과가 아직 권고의 바탕입니다. 일본 기준은 하루 400μg. (A5, A6, A1, J1)
 
 **이야기 2. 걷기만 꾸준히 해도 임신성 당뇨가 줄었다 (2018)**
 한 연구팀이 106개 연구, 27만여 명을 모아 분석했습니다. 운동만 한 그룹은 임신성 당뇨 위험이 약 **38%**, 임신성 고혈압 약 **39%**, 전자간증 약 **41%** 낮았어요(오즈비 0.62 / 0.61 / 0.59). 효과를 보려면 주당 약 600 MET-분, 즉 **빠르게 걷기로 주 140분 정도**가 필요했습니다. 미국 CDC의 '주 150분' 권고와 거의 같은 양이에요. (A2, U2)
@@ -249,7 +250,9 @@ npm test                             # 번역 점검 → 전체 점검
 - U5 ⚠️ ACOG Committee Opinion No. 462 「Moderate caffeine consumption during pregnancy」(PubMed 20664420) https://pubmed.ncbi.nlm.nih.gov/20664420/ — 200mg 수치는 원문 미확인
 
 **학술 논문**
-- A1 ✅ MRC Vitamin Study Research Group. Prevention of neural tube defects: results of the Medical Research Council Vitamin Study. *Lancet* 1991;338(8760):131–137. https://pubmed.ncbi.nlm.nih.gov/1677062/
+- A5 ✅ De-Regil LM 외. Effects and safety of periconceptional oral folate supplementation for preventing birth defects. *Cochrane Database Syst Rev* 2015; CD007950. https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007950.pub3 (5개 시험 7,391명, RR 0.31, 95% CI 0.17–0.58)
+- A6 ✅ 미국 예방의학특별위원회(USPSTF). Folic Acid to Prevent Neural Tube Defects (2023.8, A등급). https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication
+- A1 ✅ (역사적 근거) MRC Vitamin Study Research Group. Prevention of neural tube defects: results of the Medical Research Council Vitamin Study. *Lancet* 1991;338(8760):131–137. https://pubmed.ncbi.nlm.nih.gov/1677062/
 - A2 ✅ Davenport MH, et al. Prenatal exercise for the prevention of gestational diabetes mellitus and hypertensive disorders of pregnancy: a systematic review and meta-analysis. *Br J Sports Med* 2018;52(21):1367–1375. doi:10.1136/bjsports-2018-099355
 - A3 ✅ An individual participant data meta-analysis of maternal going-to-sleep position, interactions with fetal vulnerability, and the risk of late stillbirth. *EClinicalMedicine* 2019;10:49–57. doi:10.1016/j.eclinm.2019.03.014
 
