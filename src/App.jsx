@@ -9,7 +9,7 @@
  *  - 출처 status: "verified"(2026-12 웹에서 원문 확인) | "title"(문서 실존 확인, 해당 기술은 요확인) | "check"(요확인)
  *  - 주차 데이터(WEEKS)는 증상 id 만 참조 → 4~40주 확장 시 WEEKS 배열에 객체만 추가하면 됨
  */
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   Mic, MicOff, Send, X, ChevronDown, ChevronLeft, ChevronRight, TriangleAlert, Phone, BookOpen, Leaf, Utensils, Ban,
   Footprints, Stethoscope, CircleHelp, Baby, ListChecks, Sparkle, Check as CheckIcon, ShieldCheck, ShieldAlert, Keyboard, Siren, ExternalLink, Info, HeartPulse, HandHeart, Ruler,
@@ -1168,6 +1168,8 @@ const UI = {
     visit: { ja: "受診の目安", ko: "병원에 가야 할 신호 (受診の目安)" },
   },
   sources: { ja: "出典・根拠", ko: "출처·근거 (出典・根拠)" },
+  appendix: { ja: "付録：このページの出典・根拠", ko: "부록: 이 페이지의 출처·근거" },
+  appendixNote: { ja: "本文の小さな番号［1］は、この一覧の番号です。", ko: "본문의 작은 번호 [1]은 이 목록의 번호예요." },
   emergencyBtn: { ja: "こんな時はすぐ連絡", ko: "이럴 땐 바로 연락" },
   ask: { ja: "声で質問", ko: "음성으로 질문" },
   type: { ja: "文字で質問", ko: "글자로 질문" },
@@ -1281,17 +1283,24 @@ function SourceLine({ id, n, lang }) {
 }
 
 // 출처 박스 — sources 가 비어 있으면 카드 자체를 막음
-function SourceBox({ ids, lang }) {
+// 出典は本文から外し、たたんだ状態で表示（タップで開く）
+function SourceBox({ ids, lang, title, note, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
   if (!ids || ids.length === 0) return <SourceMissing lang={lang} />;
+  const L = lang === "both" ? "ja" : lang;
   return (
-    <div className="mt-3 rounded-2xl px-3 pt-2 pb-1" style={{ background: "#F7F2EA" }}>
-      <div className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: C.sub }}>
-        <BookOpen size={14} aria-hidden /> <T v={UI.sources} lang={lang === "both" ? "ja" : lang} />
-      </div>
-      <ol className="mt-1">{ids.map((id, i) => <SourceLine key={id} id={id} n={i + 1} lang={lang} />)}</ol>
+    <div className="mt-3 rounded-2xl px-3 py-1" style={{ background: "#F7F2EA" }}>
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="w-full min-h-[40px] flex items-center gap-1.5 text-[12px] font-semibold text-left" style={{ color: C.sub }}>
+        <BookOpen size={14} aria-hidden /> <span className="flex-1"><T v={title || UI.sources} lang={L} /> <span>({ids.length})</span></span>
+        <ChevronDown size={15} style={{ transform: open ? "rotate(180deg)" : "none" }} aria-hidden />
+      </button>
+      {open && note && <p className="text-[11px] mb-1" style={{ color: C.sub }}><T v={note} lang={lang} /></p>}
+      {open && <ol className="mb-1">{ids.map((id, i) => <SourceLine key={id} id={id} n={i + 1} lang={lang} />)}</ol>}
     </div>
   );
 }
+// ページ全体の出典番号（本文の番号と付録の番号をそろえる）
+const SrcCtx = createContext(null);
 function SourceMissing({ lang }) {
   return <div className="rounded-xl p-3 text-sm" style={{ background: C.coralSoft, color: C.coral }}>{lang === "ko" ? "출처가 없어 표시하지 않습니다." : "出典がないため表示できません。"}</div>;
 }
@@ -1610,13 +1619,14 @@ function Card({ title, icon: Icon, tone = C.sage, children }) {
 }
 
 function BabyCard({ week, lang }) {
+  const g = useContext(SrcCtx);
   const efw = EFW[week];
   const stage = BABY_STAGE[stageOf(week)];
   const ms = MILESTONES.filter((m) => week >= m.from && week <= m.to);
   const wk = WEEKLY[week]?.baby || [];
   const size = SIZE[week];
   const items = [...wk, { ...stage, src: ["mhlwWeeks"] }, ...ms];
-  const ids = unionSrc([...(size ? [{ src: [`nhs${week}`] }] : []), ...items, ...(efw ? [{ src: ["jsum", "efwNote"] }] : [{ src: ["efwNote"] }])]);
+  const ids = g || unionSrc([...(size ? [{ src: [`nhs${week}`] }] : []), ...items, ...(efw ? [{ src: ["jsum", "efwNote"] }] : [{ src: ["efwNote"] }])]);
   const max = 3557;
   return (
     <Card title={<T v={UI.baby} lang={lang} />} icon={Baby}>
@@ -1649,21 +1659,22 @@ function BabyCard({ week, lang }) {
         <div className="rounded-2xl p-3 mb-3 text-[13px] leading-relaxed" style={{ background: C.sageSoft }}><T v={UI.efwEarly} lang={lang} /></div>
       )}
       <ItemList items={items} ids={ids} lang={lang} dot={C.sage} />
-      <SourceBox ids={ids} lang={lang} />
+      {!g && <SourceBox ids={ids} lang={lang} />}
     </Card>
   );
 }
 
 function FlagsCard({ week, lang }) {
+  const g = useContext(SrcCtx);
   const flags = PERIOD_FLAGS.filter((f) => week >= f.from && week <= f.to).map((f) => ({ ...f.t, src: f.src }));
   if (!flags.length) return null;
-  const ids = unionSrc(flags);
+  const ids = g || unionSrc(flags);
   return (
     <section className="rounded-3xl p-4" style={{ background: "#FFF8F5", border: `1px solid ${C.coral}` }}>
       <h2 className="text-[17px] font-bold mb-1 flex items-center gap-2" style={{ color: "#8E3524" }}><Stethoscope size={19} style={{ color: C.coral }} aria-hidden /><span><T v={UI.flags} lang={lang} /></span></h2>
       <p className="text-[12px] mb-2" style={{ color: C.sub }}><T v={UI.flagsNote} lang={lang} /></p>
       <ItemList items={flags} ids={ids} lang={lang} dot={C.coral} />
-      <SourceBox ids={ids} lang={lang} />
+      {!g && <SourceBox ids={ids} lang={lang} />}
     </section>
   );
 }
@@ -1716,9 +1727,10 @@ export function tasksOf(week, who) {
 }
 
 function TaskCard({ week, lang, checks, toggle, who }) {
+  const g = useContext(SrcCtx);
   const papa = who === "papa";
   const list = tasksOf(week, who);
-  const ids = unionSrc(list);
+  const ids = g || unionSrc(list);
   const main = list.filter((x) => !x.mission), ms = list.filter((x) => x.mission);
   const done = list.filter((x) => checks[x.k]).length;
   const tone = papa ? C.coral : C.sage;
@@ -1733,28 +1745,30 @@ function TaskCard({ week, lang, checks, toggle, who }) {
       <h3 className="mt-4 mb-1 text-[15px] font-bold flex items-center gap-1.5"><Sparkle size={16} style={{ color: C.coral }} aria-hidden /><T v={UI.mission} lang={lang} /></h3>
       <ul>{ms.map((x) => <TaskRow key={x.k} {...x} checks={checks} toggle={toggle} lang={lang} ids={ids} papa={papa} />)}</ul>
       <p className="text-[11px] mt-2" style={{ color: C.sub }}><T v={UI.saved} lang={lang} /></p>
-      <SourceBox ids={ids} lang={lang} />
+      {!g && <SourceBox ids={ids} lang={lang} />}
     </Card>
   );
 }
 
 function BodyCard({ week, lang }) {
+  const g = useContext(SrcCtx);
   const items = WEEKLY[week]?.body || [];
   if (!items.length) return null;
-  const ids = unionSrc(items);
+  const ids = g || unionSrc(items);
   return (
     <Card title={<T v={UI.body} lang={lang} />} icon={HeartPulse} tone={C.coral}>
       <ItemList items={items} ids={ids} lang={lang} dot={C.coral} />
-      <SourceBox ids={ids} lang={lang} />
+      {!g && <SourceBox ids={ids} lang={lang} />}
     </Card>
   );
 }
 
 
 function ExerciseCard({ week, lang, checks, setVal }) {
+  const g = useContext(SrcCtx);
   const k = `ex@${week}`, min = Number(checks[k] || 0), pct = Math.min(100, (min / EXERCISE.goal) * 100);
   const items = [...EXERCISE.how, EXERCISE.stop];
-  const ids = unionSrc(items);
+  const ids = g || unionSrc(items);
   const add = (d) => setVal(k, Math.max(0, min + d));
   return (
     <Card title={<T v={UI.exercise} lang={lang} />} icon={Footprints}>
@@ -1775,7 +1789,7 @@ function ExerciseCard({ week, lang, checks, setVal }) {
         <TriangleAlert size={17} className="shrink-0 mt-0.5" style={{ color: C.coral }} aria-hidden />
         <div><T v={EXERCISE.stop} lang={lang} /><span className="text-[10px] align-super ml-0.5">[{ids.indexOf("mtb") + 1}]</span></div>
       </div>
-      <SourceBox ids={ids} lang={lang} />
+      {!g && <SourceBox ids={ids} lang={lang} />}
     </Card>
   );
 }
@@ -1808,9 +1822,10 @@ function CompareCard({ lang }) {
 }
 
 function StudyCard({ week, lang }) {
+  const g = useContext(SrcCtx);
   const list = STUDIES.filter((x) => week >= x.from && week <= x.to);
   if (!list.length) return null;
-  const ids = unionSrc(list);
+  const ids = g || unionSrc(list);
   return (
     <Card title={<T v={UI.study} lang={lang} />} icon={BookOpen}>
       <div className="space-y-3">
@@ -1821,9 +1836,20 @@ function StudyCard({ week, lang }) {
           </div>
         ))}
       </div>
-      <SourceBox ids={ids} lang={lang} />
+      {!g && <SourceBox ids={ids} lang={lang} />}
     </Card>
   );
+}
+
+// 画面に出るカードと同じ順番で、このページの出典を集める
+export function pageSources(week, points) {
+  const efw = EFW[week];
+  const baby = [...(SIZE[week] ? [{ src: [`nhs${week}`] }] : []), ...(WEEKLY[week]?.baby || []), { src: ["mhlwWeeks"] },
+    ...MILESTONES.filter((m) => week >= m.from && week <= m.to), efw ? { src: ["jsum", "efwNote"] } : { src: ["efwNote"] }];
+  const flags = PERIOD_FLAGS.filter((f) => week >= f.from && week <= f.to);
+  const studies = STUDIES.filter((x) => week >= x.from && week <= x.to);
+  return unionSrc([...baby, ...flags, ...(WEEKLY[week]?.body || []), ...tasksOf(week, "wife"), ...tasksOf(week, "papa"),
+    ...EXERCISE.how, EXERCISE.stop, ...studies, ...(points || [])]);
 }
 
 // 어떤 오류가 나도 하얀 화면 대신 안내 카드를 보여 주고, 주차·언어를 바꾸면 자동 복구
@@ -1867,6 +1893,7 @@ export default function App() {
   const period = periodOf(week).id;
   const sampleWeeks = WEEKS.map((w) => w.week);
   const L = (v) => pick(v, lang);
+  const pageIds = useMemo(() => pageSources(week, data?.points), [week, data]);
 
   const chooseWeek = (w) => { setWeek(w); setSymptom(null); };
   const choosePeriod = (pid) => { const first = WEEKS.find((w) => periodOf(w.week).id === pid); if (first) chooseWeek(first.week); };
@@ -1937,6 +1964,7 @@ export default function App() {
           </button>
           {showSos && <EmergencyCard lang={lang} />}
 
+          <SrcCtx.Provider value={pageIds}>
           <BabyCard week={week} lang={lang} />
           <FlagsCard week={week} lang={lang} />
           <BodyCard week={week} lang={lang} />
@@ -1948,10 +1976,11 @@ export default function App() {
           {data && (
             <section className="rounded-3xl p-4" style={{ background: C.card, border: `1px solid ${C.line}` }}>
               <h2 className="text-[17px] font-bold mb-2"><T v={UI.points} lang={lang} /></h2>
-              <ItemList items={data.points} ids={unionSrc(data.points)} lang={lang} dot={C.sage} />
-              <SourceBox ids={unionSrc(data.points)} lang={lang} />
+              <ItemList items={data.points} ids={pageIds} lang={lang} dot={C.sage} />
             </section>
           )}
+
+          </SrcCtx.Provider>
 
           {/* 症状チップ */}
           <section>
@@ -1974,6 +2003,11 @@ export default function App() {
           </section>
 
           <div ref={detailRef} className="scroll-mt-48">{symptom && <SymptomDetail key={symptom} id={symptom} lang={lang} />}</div>
+
+          {/* 付録：出典・根拠（本文から分けて一番下に） */}
+          <section id="appendix" aria-label="appendix">
+            <SourceBox ids={pageIds} lang={lang} title={UI.appendix} note={UI.appendixNote} />
+          </section>
 
           <footer className="pt-2 text-[12px] leading-relaxed space-y-1" style={{ color: C.sub }}>
             <p><T v={UI.disclaimer} lang={lang} /></p>
