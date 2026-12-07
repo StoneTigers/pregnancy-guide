@@ -153,6 +153,78 @@ export const SOURCES = {
     status: "title",
     check: "페이지 존재(링크)만 확인. 카드 사용법·효력 문구는 본문에서 직접 확인",
   },
+  mhlwRsv: {
+    org: { ja: "厚生労働省", ko: "후생노동성" },
+    title: { ja: "RSウイルスワクチン（妊婦への定期接種）", ko: "RS바이러스 백신(임산부 정기접종)" },
+    year: "2026年度〜",
+    url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/rs",
+    status: "verified",
+    check: "2026년도부터 정기접종, 임신 28주0일~36주6일 1회, 아브리스보(화이자)만 해당, 비용·기간은 지자체별",
+  },
+  kdca: {
+    org: { ja: "韓国 疾病管理庁 国家健康情報ポータル", ko: "질병관리청 국가건강정보포털" },
+    title: { ja: "食事栄養（妊婦）", ko: "식이영양(임산부)" },
+    year: "2026-05-11更新",
+    url: "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5214",
+    status: "verified",
+    check: "엽산 임신 2~3개월 전부터, 식후 바로 커피·홍차·녹차 피하기(타닌), 카페인 하루 300mg 이하·원두커피 200ml 150~164mg, 고수은 어류 주 1회 이하(식약처), 날음식 피하기, 비만이면 7~11kg, 입덧 시 4~6회 소량",
+  },
+  cdcWarn: {
+    org: { ja: "米国疾病予防管理センター（CDC）", ko: "미국 질병통제예방센터(CDC)" },
+    title: { ja: "Urgent Maternal Warning Signs（Hear Her）", ko: "Urgent Maternal Warning Signs(Hear Her, 긴급 모성 경고 신호)" },
+    year: "",
+    url: "https://www.cdc.gov/hearher/maternal-warning-signs/",
+    status: "verified",
+    check: "15개 신호(계속되거나 심해지는 두통, 어지러움·실신, 시야 변화, 100.4℉ 이상 발열, 손·얼굴 심한 부종, 자해·아기 해칠 생각, 호흡곤란, 가슴 통증·빠른 심박, 심한 메스꺼움·구토, 사라지지 않는 심한 복통, 태동 멈춤·감소, 질 출혈·액체 누출, 다리·팔 심한 부종·발적·통증, 압도적 피로)",
+  },
+  cdcPA: {
+    org: { ja: "米国疾病予防管理センター（CDC）", ko: "미국 질병통제예방센터(CDC)" },
+    title: { ja: "Pregnant & Postpartum Activity: An Overview", ko: "임신·산후 신체활동 개요" },
+    year: "",
+    url: "https://www.cdc.gov/physical-activity-basics/guidelines/healthy-pregnant-or-postpartum-women.html",
+    status: "verified",
+    check: "주 150분 이상 중강도 유산소(예: 주 5일 30분), 빠르게 걷기·요가 일부·수중 운동·자전거, 첫 3개월 이후 등을 대고 눕는 동작 피하기",
+  },
+  cdcVax: {
+    org: { ja: "米国疾病予防管理センター（CDC）", ko: "미국 질병통제예방센터(CDC)" },
+    title: { ja: "Vaccine Recommendations Before, During, and After Pregnancy", ko: "임신 전·중·후 백신 권고" },
+    year: "2026-10-07確認",
+    url: "https://www.cdc.gov/vaccines-pregnancy/recommended-vaccines/index.html",
+    status: "verified",
+    check: "Tdap 매 임신 27~36주(앞쪽 권장), 독감 10월 말까지, RSV 32~36주(9~1월). 미국 기준이며 일본 제도와 다름",
+  },
+  mtb: {
+    org: { ja: "MotherToBaby（米国OTIS）", ko: "MotherToBaby(미국 OTIS)" },
+    title: { ja: "Exercise（ファクトシート）", ko: "운동(팩트시트)" },
+    year: "2026-03",
+    url: "https://mothertobaby.org/fact-sheets/exercise-pregnancy/",
+    status: "verified",
+    check: "운동 중단 신호: 너무 피곤함, 어지러움, 두통, 근력 저하, 메스꺼움, 가슴 통증, 태동 감소, 자궁 수축. ACOG 인용",
+  },
+  mrc: {
+    org: { ja: "MRC Vitamin Study Research Group（Lancet）", ko: "MRC 비타민 연구그룹(Lancet)" },
+    title: { ja: "Prevention of neural tube defects: results of the Medical Research Council Vitamin Study", ko: "신경관 결손 예방: 영국 의학연구위원회 비타민 연구 결과" },
+    year: "1991; 338:131–137",
+    url: "https://pubmed.ncbi.nlm.nih.gov/1677062/",
+    status: "verified",
+    check: "7개국 33개 센터 무작위 이중맹검, 고위험 여성. 엽산 보호효과 72%(상대위험 0.28, 95% CI 0.12–0.71). 연구 용량은 4mg(일반 권장 400μg과 다름)",
+  },
+  davenport: {
+    org: { ja: "Davenport MH ほか（Br J Sports Med）", ko: "Davenport MH 외(Br J Sports Med)" },
+    title: { ja: "Prenatal exercise for the prevention of gestational diabetes mellitus and hypertensive disorders of pregnancy", ko: "임신 중 운동의 임신성 당뇨·고혈압 질환 예방 효과(체계적 문헌고찰·메타분석)" },
+    year: "2018; 52:1367–1375",
+    url: "https://pubmed.ncbi.nlm.nih.gov/30337463/",
+    status: "verified",
+    check: "106개 연구 27만여 명. 운동만 한 경우 임신성 당뇨 OR 0.62, 임신성 고혈압 0.61, 전자간증 0.59. 주 600 MET-분(빠르게 걷기 약 140분)에서 25% 이상 감소",
+  },
+  sleepIpd: {
+    org: { ja: "EClinicalMedicine（個人データ・メタ解析）", ko: "EClinicalMedicine(개인자료 메타분석)" },
+    title: { ja: "Maternal going-to-sleep position and the risk of late stillbirth", ko: "엄마가 잠드는 자세와 늦은 사산 위험" },
+    year: "2019; 10:49–57",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31193832/",
+    status: "verified",
+    check: "28주 이후, 바로 누워 잠들기 vs 왼쪽 옆으로: 조정 오즈비 2.63(95% CI 1.72–4.04). 관찰 연구",
+  },
   boshiLaw: {
     org: { ja: "母子保健法／市区町村", ko: "모자보건법/시·구·정·촌" },
     title: { ja: "妊娠の届出・母子健康手帳の交付", ko: "임신 신고·모자건강수첩 교부" },
@@ -167,11 +239,14 @@ export const SOURCES = {
 export const EMERGENCY = {
   title: { ja: "すぐにかかりつけの産婦人科へ電話してください", ko: "바로 다니는 산부인과에 전화하세요" },
   items: [
-    { ja: "出血がある（量にかかわらず）", ko: "출혈이 있다(양과 관계없이)", src: ["boshi", "jsog"] },
+    { ja: "出血がある（量にかかわらず）", ko: "출혈이 있다(양과 관계없이)", src: ["boshi", "jsog", "cdcWarn"] },
     { ja: "強い腹痛、お腹の張りが休んでもおさまらない・規則的にくる", ko: "심한 복통, 배 뭉침이 쉬어도 가라앉지 않거나 규칙적으로 온다", src: ["boshi", "jsog"] },
     { ja: "破水かもしれない（水のようなものが流れ出る・下着が濡れる）", ko: "양수가 터진 것 같다(물 같은 것이 흐르거나 속옷이 젖는다)", src: ["boshi", "jsog"] },
-    { ja: "激しい頭痛、目がチカチカする・見えにくい（妊娠高血圧症候群のサインのことがあります）", ko: "심한 두통, 눈앞이 번쩍이거나 잘 안 보인다(임신고혈압증후군 신호일 수 있음)", src: ["boshi", "jsog"] },
-    { ja: "胎動がいつもより少ない・感じない", ko: "태동이 평소보다 적거나 느껴지지 않는다", src: ["boshi", "jsog"] },
+    { ja: "激しい頭痛、目がチカチカする・見えにくい（妊娠高血圧症候群のサインのことがあります）", ko: "심한 두통, 눈앞이 번쩍이거나 잘 안 보인다(임신고혈압증후군 신호일 수 있음)", src: ["boshi", "jsog", "cdcWarn"] },
+    { ja: "胎動がいつもより少ない・感じない", ko: "태동이 평소보다 적거나 느껴지지 않는다", src: ["boshi", "jsog", "cdcWarn", "mhlwPreterm"] },
+    { ja: "38℃以上の発熱、息が苦しい、胸の痛み・動悸が強い", ko: "38℃ 이상 열, 숨쉬기 힘듦, 가슴 통증·심한 두근거림", src: ["cdcWarn"] },
+    { ja: "片方の脚や腕が強く腫れて赤い・痛い、顔や手が急にひどくむくむ", ko: "한쪽 다리·팔이 심하게 붓고 붉거나 아픔, 얼굴·손이 갑자기 심하게 부음", src: ["cdcWarn"] },
+    { ja: "自分や赤ちゃんを傷つけたい気持ちになる、強い吐き気・嘔吐が続く", ko: "나나 아기를 해치고 싶은 마음이 든다, 심한 메스꺼움·구토가 계속된다", src: ["cdcWarn"] },
     { ja: "転んでお腹を強く打った", ko: "넘어져 배를 세게 부딪쳤다", src: ["boshi", "jsog"] },
   ],
   action: {
@@ -181,8 +256,8 @@ export const EMERGENCY = {
 };
 // 레드플래그 감지 패턴(일·한). 음식·운동 안내보다 먼저 응급 카드를 띄움
 const RED_FLAG_PATTERNS = [
-  /出血|血が|破水|水が(出|流)|頭痛|チカチカ|見えにく|胎動|動かない|腹痛|お腹.*(痛|張)|おなか.*(痛|張)|張って|転んで|強く打/,
-  /출혈|피가|피 |파수|양수|두통|번쩍|시야|안 ?보여|태동|안 ?움직|복통|배.*(아파|아프|뭉치|뭉쳐|단단)|넘어져/,
+  /出血|血が|破水|発熱|高熱|熱が|息が苦し|胸が痛|胸の痛|水が(出|流)|頭痛|チカチカ|見えにく|胎動|動かない|腹痛|お腹.*(痛|張)|おなか.*(痛|張)|張って|転んで|強く打/,
+  /출혈|피가|피 |파수|고열|열이 나|숨쉬기|숨이 차|가슴이 아|가슴 통증|양수|두통|번쩍|시야|안 ?보여|태동|안 ?움직|복통|배.*(아파|아프|뭉치|뭉쳐|단단)|넘어져/,
 ];
 export const isRedFlag = (q) => RED_FLAG_PATTERNS.some((r) => r.test(q));
 
@@ -553,6 +628,12 @@ export const TODOS = [
   { id: "sanzen", from: 28, to: 33, src: ["sankyu", "mhlwWeeks"],
     t: { ja: "産前休業（予定日の6週前から・多胎は14週前から、申請制）の手続きを職場と確認", ko: "산전휴가(예정일 6주 전부터·다태는 14주 전부터, 신청제) 절차를 회사와 확인" },
     papa: { ja: "出産前後に自分が休めるよう、職場と相談を始める", ko: "출산 전후에 나도 쉴 수 있게 회사와 상담 시작하기" } },
+  { id: "rsv", from: 28, to: 36, src: ["mhlwRsv"],
+    t: { ja: "RSウイルスの母子免疫ワクチン（定期接種・妊娠28週0日〜36週6日に1回、アブリスボ）を主治医と相談・予約", ko: "RS바이러스 모자면역 백신(정기접종·임신 28주0일~36주6일 1회, 아브리스보)을 주치의와 상담·예약" },
+    papa: { ja: "接種できる医療機関と自治体の費用・期間を調べる", ko: "접종 가능한 병원과 지자체 비용·기간 알아보기" } },
+  { id: "tdap", from: 27, to: 36, src: ["cdcVax"],
+    t: { ja: "（参考・米国の推奨）百日せきワクチン（Tdap）は毎回の妊娠で27〜36週、早めが推奨。日本で受けるかは主治医に相談", ko: "(참고·미국 권고) 백일해 백신(Tdap)은 매 임신 27~36주, 앞쪽 권장. 일본에서 맞을지는 주치의와 상담" },
+    papa: { ja: "健診で聞くことをメモにまとめる", ko: "검진 때 물어볼 것을 메모로 정리하기" } },
   { id: "satogaeri", from: 32, to: 35, src: ["mhlwWeeks"],
     t: { ja: "里帰り出産をするなら、早めに移動を計画（飛行機は航空会社の規定を確認）", ko: "친정 출산이라면 이동을 일찍 계획(비행기는 항공사 규정 확인)" },
     papa: { ja: "移動手段の予約と荷物の手配をする", ko: "이동 수단 예약과 짐 준비하기" } },
@@ -577,11 +658,14 @@ export const MISSIONS = [
   { id: "weight", p: ["mid", "late"], src: ["diet"], t: { ja: "体重を測って記録（増え方の目安は妊娠前のBMIで決まります）", ko: "체중 재고 기록(증가 목표는 임신 전 BMI로 정해짐)" }, papa: { ja: "記録を一緒に見て、目安と比べる", ko: "기록을 같이 보고 목표와 비교하기" } },
   { id: "rest", p: ["late"], src: ["mhlwWeeks"], t: { ja: "お腹が張る時は横になって休む", ko: "배가 뭉칠 땐 누워서 쉬기" }, papa: { ja: "家事を代わって休める時間をつくる", ko: "집안일을 대신해 쉴 시간 만들기" } },
   { id: "fall", p: ["mid", "late"], src: ["mhlwWeeks"], t: { ja: "足元が見えにくくなるので転倒に注意", ko: "발밑이 잘 안 보이니 넘어지지 않게 주의" }, papa: { ja: "高い所・重い物は自分が取る", ko: "높은 곳·무거운 물건은 내가 맡기" } },
+  { id: "sleepside", p: ["late"], src: ["sleepIpd"], t: { ja: "寝つく時は横向き（左向き）で。仰向けで眠り始めない", ko: "잠들 때는 옆으로(왼쪽으로) 눕기. 바로 누운 채 잠들지 않기" }, papa: { ja: "抱き枕やクッションを用意する", ko: "바디필로·쿠션 준비하기" } },
+  { id: "nosupine", p: ["mid", "late"], src: ["cdcPA"], t: { ja: "運動の時、仰向けで寝る姿勢の動作は避ける（妊娠初期を過ぎたら）", ko: "운동할 때 등을 대고 눕는 동작은 피하기(임신 초기 이후)" }, papa: { ja: "立ったまま・座ったままできる運動を一緒に探す", ko: "서서·앉아서 할 수 있는 운동을 같이 찾기" } },
+  { id: "teatime", p: ["mid", "late"], src: ["kdca"], t: { ja: "食後すぐの濃いお茶・コーヒーは避ける（鉄の吸収を妨げるため）", ko: "식후 바로 진한 차·커피 피하기(철분 흡수 방해)" }, papa: { ja: "食後はカフェインレスのお茶を出す", ko: "식후엔 디카페인 차 내주기" } },
   { id: "support", p: ["early", "mid", "late"], src: ["diet"], t: { ja: "疲れたら周りに頼る（からだと心のゆとりは周囲のサポートから）", ko: "피곤하면 주변에 기대기(몸과 마음의 여유는 주변의 지원에서)" }, papa: { ja: "今週いちばん大変なことを聞いて1つ引き受ける", ko: "이번 주 가장 힘든 일을 물어보고 하나 맡기" } },
 ];
 export function missionsOf(w) {
   const pid = periodOf(w).id;
-  const pool = MISSIONS.filter((m) => m.p.includes(pid) && !(m.id === "fall" && w < 24));
+  const pool = MISSIONS.filter((m) => m.p.includes(pid) && !(m.id === "fall" && w < 24) && !(m.id === "sleepside" && w < 28));
   const i = (w * 2) % pool.length;
   return [pool[i], pool[(i + 1) % pool.length]];
 }
@@ -600,6 +684,62 @@ export const PERIOD_FLAGS = [
     t: { ja: "転倒などでお腹を打った後の、お腹の痛み・張り、出血、胎動の減少（常位胎盤早期剝離の症状として挙げられています）", ko: "넘어지는 등 배를 부딪친 뒤의 배 통증·뭉침, 출혈, 태동 감소(상위태반조기박리 증상으로 제시됨)" } },
   { from: 37, to: 40, src: ["jaogAbruption"],
     t: { ja: "出血や胎動の減少があれば、すぐ産院へ連絡（常位胎盤早期剝離の症状として挙げられています）", ko: "출혈이나 태동 감소가 있으면 바로 병원에 연락(상위태반조기박리 증상으로 제시됨)" } },
+];
+
+
+// (7) 運動（CDC: 週150分以上の中強度）と中止のサイン
+export const EXERCISE = {
+  goal: 150,
+  how: [
+    { ja: "週150分以上の中くらいの強さの有酸素運動（例：1日30分×週5日）。少しでも動くほうが、動かないよりよいとされています。", ko: "주 150분 이상 중간 강도 유산소 운동(예: 하루 30분×주 5일). 조금이라도 움직이는 게 안 움직이는 것보다 낫다고 합니다.", src: ["cdcPA"] },
+    { ja: "例：早歩き、一部のヨガ、水中運動、サイクリング。始める前・続ける前に主治医に確認を。", ko: "예: 빠르게 걷기, 일부 요가, 수중 운동, 자전거. 시작·계속하기 전에 주치의와 확인.", src: ["cdcPA"] },
+    { ja: "研究では、運動だけで妊娠糖尿病の起こりやすさが約4割下がり、効果には早歩き週140分ほどが必要でした。", ko: "연구에서 운동만으로 임신성 당뇨가 약 40% 줄었고, 효과를 보려면 빠르게 걷기 주 140분 정도가 필요했습니다.", src: ["davenport"] },
+  ],
+  stop: { ja: "とても疲れた、めまい、頭痛、筋力の低下、吐き気、胸の痛み、胎動が少ない、お腹の張り（子宮の収縮）を感じたら中止", ko: "너무 피곤함, 어지러움, 두통, 근력 저하, 메스꺼움, 가슴 통증, 태동 감소, 배 뭉침(자궁 수축)을 느끼면 중단", src: ["mtb"] },
+};
+
+// (8) 国別の基準（日本を優先、韓国・米国は参考）
+export const COMPARE = [
+  { id: "caffeine", name: { ja: "カフェイン", ko: "카페인" },
+    jp: { ja: "公的な上限なし。食品安全委員会は海外の目安（WHO 300mg、欧州 200mg/日）を紹介。コーヒー150mlで約90mg", ko: "공식 상한 없음. 식품안전위원회가 해외 기준(WHO 300mg, 유럽 200mg/일) 소개. 커피 150ml ≈ 90mg", src: ["fsc"] },
+    kr: { ja: "1日300mg以下。ドリップコーヒー200mlで約150〜164mg", ko: "하루 300mg 이하. 원두커피 200ml ≈ 150~164mg", src: ["kdca"] },
+    us: null },
+  { id: "fish", name: { ja: "水銀の多い魚", ko: "수은 많은 생선" },
+    jp: { ja: "クロマグロ・メバチ・キンメダイ・メカジキなどは週80gまで。キハダ・ビンナガ・ツナ缶は気にしなくてよい", ko: "참다랑어·눈다랑어·금눈돔·황새치 등은 주 80g까지. 황다랑어·날개다랑어·참치캔은 신경 쓰지 않아도 됨", src: ["hg"] },
+    kr: { ja: "サメ・メカジキ・冷凍マグロなどは週1回以下（食品医薬品安全処）。サバ・カタクチイワシ・イカはおすすめ", ko: "상어·황새치·냉동 참치 등은 주 1회 이하(식약처). 고등어·멸치·오징어는 권장", src: ["kdca"] },
+    us: null },
+  { id: "raw", name: { ja: "生もの・リステリア", ko: "날음식·리스테리아" },
+    jp: { ja: "非加熱のナチュラルチーズ、肉や魚のパテ、生ハム、スモークサーモンは避けて加熱した物を", ko: "비가열 내추럴 치즈, 고기·생선 파테, 생햄, 훈제연어는 피하고 가열한 것으로", src: ["listeria"] },
+    kr: { ja: "生の魚・肉・卵・貝・生のスプラウトは避け、十分に加熱", ko: "날생선·날고기·날달걀·조개·생 새싹은 피하고 완전히 익혀서", src: ["kdca"] },
+    us: null },
+  { id: "exercise", name: { ja: "運動", ko: "운동" },
+    jp: { ja: "無理なくからだを動かしましょう（食生活指針）", ko: "무리 없이 몸을 움직이기(식생활 지침)", src: ["diet"] },
+    kr: { ja: "規則的に活発な身体活動を", ko: "규칙적이고 활발한 신체활동", src: ["kdca"] },
+    us: { ja: "週150分以上の中強度の有酸素運動。妊娠初期を過ぎたら仰向けの動作は避ける", ko: "주 150분 이상 중강도 유산소. 초기 이후엔 등을 대고 눕는 동작 피하기", src: ["cdcPA"] } },
+  { id: "weight", name: { ja: "体重増加", ko: "체중 증가" },
+    jp: { ja: "妊娠前BMI 18.5〜25未満で10〜13kg（やせ12〜15、肥満1度7〜10、2度以上は個別）", ko: "임신 전 BMI 18.5~25 미만이면 10~13kg(저체중 12~15, 비만1도 7~10, 2도 이상 개별)", src: ["diet"] },
+    kr: { ja: "妊娠前に肥満なら7〜11kg。妊娠中の減量はすすめない", ko: "임신 전 비만이면 7~11kg. 임신 중 감량은 권하지 않음", src: ["kdca"] },
+    us: null },
+  { id: "vaccine", name: { ja: "妊娠中のワクチン", ko: "임신 중 백신" },
+    jp: { ja: "RSウイルス母子免疫ワクチンが2026年度から定期接種（28週0日〜36週6日に1回）", ko: "RS바이러스 모자면역 백신이 2026년도부터 정기접종(28주0일~36주6일 1회)", src: ["mhlwRsv"] },
+    kr: null,
+    us: { ja: "Tdap 27〜36週（毎回の妊娠）、インフルエンザは10月末まで、RSV 32〜36週（9〜1月）", ko: "Tdap 27~36주(매 임신), 독감 10월 말까지, RSV 32~36주(9~1월)", src: ["cdcVax"] } },
+];
+
+// (9) やさしい研究のはなし
+export const STUDIES = [
+  { id: "folate", from: 4, to: 12, src: ["mrc", "diet"],
+    title: { ja: "葉酸で神経管の病気が72%減った（1991年）", ko: "엽산으로 신경관 결손이 72% 줄었다(1991)" },
+    body: { ja: "英国医学研究評議会が7か国33施設で、以前の妊娠で神経管閉鎖障害があった女性を対象にくじ引きで比べた研究。葉酸を飲んだグループはリスクが72%低くなりました。研究で使った量（4mg）は高リスクの人向けで、ふつうの目安は1日400μgです。", ko: "영국 의학연구위원회가 7개국 33개 병원에서, 이전 임신에 신경관 결손이 있었던 여성을 무작위로 나눠 비교한 연구. 엽산을 먹은 그룹은 위험이 72% 낮았습니다. 연구 용량(4mg)은 고위험군용이고, 일반 권장량은 하루 400μg입니다." } },
+  { id: "exercise", from: 14, to: 36, src: ["davenport"],
+    title: { ja: "歩くだけでも妊娠糖尿病が減った（2018年）", ko: "걷기만 해도 임신성 당뇨가 줄었다(2018)" },
+    body: { ja: "106の研究・27万人以上をまとめた分析。運動だけのグループは妊娠糖尿病が約38%、妊娠高血圧が約39%、妊娠高血圧腎症が約41%起こりにくくなりました。効果には早歩きで週140分ほどが必要でした。", ko: "106개 연구, 27만 명 이상을 모은 분석. 운동만 한 그룹은 임신성 당뇨가 약 38%, 임신성 고혈압이 약 39%, 전자간증이 약 41% 덜 생겼습니다. 효과를 보려면 빠르게 걷기 주 140분 정도가 필요했습니다." } },
+  { id: "sleep", from: 28, to: 40, src: ["sleepIpd"],
+    title: { ja: "28週からは横向きで寝つく（2019年）", ko: "28주부터는 옆으로 누워 잠들기(2019)" },
+    body: { ja: "複数の国の研究データをまとめた分析で、28週以降に仰向けで眠り始めた人は、左向きの人に比べて後期死産のリスクが約2.6倍でした。眠り始めの姿勢を調べた観察研究なので、原因を直接証明したものではありません。", ko: "여러 나라 연구 자료를 합친 분석에서, 28주 이후 바로 누워 잠든 사람은 왼쪽으로 누운 사람보다 늦은 사산 위험이 약 2.6배였습니다. 잠들 때 자세를 본 관찰 연구라 원인을 직접 증명한 것은 아닙니다." } },
+  { id: "efw", from: 16, to: 40, src: ["efwNote", "jsum"],
+    title: { ja: "エコーの体重は±10%ずれることがある", ko: "초음파 체중은 ±10% 오차가 있다" },
+    body: { ja: "推定体重には±10%ほどの誤差があり、2000gと出ても実際は1800〜2200gのことがあります。このアプリが「目安の幅」も表示するのはそのためです。基準値は2026年3月公示のJSUM 2025を使っています。", ko: "추정 체중엔 ±10% 정도 오차가 있어, 2000g으로 나와도 실제로는 1800~2200g일 수 있습니다. 앱이 '보통 범위'를 함께 보여 주는 이유입니다. 기준값은 2026년 3월 공시된 JSUM 2025를 씁니다." } },
 ];
 
 /* ───────────────────────── 5. 音声・テキスト質問用 Q&A ───────────────────────── */
@@ -647,6 +787,20 @@ export const QA = [
     src: ["diet"],
   },
   {
+    id: "rsv", verdict: "consult", symptom: null,
+    keywords: { ja: ["rsウイルス", "rs", "ワクチン", "予防接種", "百日せき"], ko: ["rs바이러스", "rsv", "백신", "예방접종", "백일해"] },
+    q: { ja: "妊娠中のワクチンは？", ko: "임신 중 백신은?" },
+    a: { ja: "日本では2026年度から、RSウイルスの母子免疫ワクチン（アブリスボ）が妊娠28週0日〜36週6日に1回の定期接種になりました。費用や期間は自治体で異なります。米国では百日せき（Tdap）を27〜36週にすすめていますが、日本で受けるかは主治医に相談しましょう。", ko: "일본은 2026년도부터 RS바이러스 모자면역 백신(아브리스보)이 임신 28주0일~36주6일에 1회 정기접종이 됐습니다. 비용·기간은 지자체마다 다릅니다. 미국은 백일해(Tdap)를 27~36주에 권하지만, 일본에서 맞을지는 주치의와 상담하세요." },
+    src: ["mhlwRsv", "cdcVax"],
+  },
+  {
+    id: "sleeppos", verdict: "limit", symptom: "sleep",
+    keywords: { ja: ["寝る姿勢", "仰向け", "横向き", "寝方"], ko: ["자는 자세", "바로 누워", "옆으로", "누워서 자"] },
+    q: { ja: "仰向けで寝てもいい？", ko: "바로 누워 자도 돼?" },
+    a: { ja: "28週以降は、横向き（左向き）で寝つくのがおすすめです。研究では、仰向けで眠り始めた人は後期死産のリスクが約2.6倍でした（観察研究）。", ko: "28주 이후엔 옆으로(왼쪽으로) 누워 잠드는 것을 권합니다. 연구에서 바로 누워 잠든 사람은 늦은 사산 위험이 약 2.6배였습니다(관찰 연구)." },
+    src: ["sleepIpd"],
+  },
+  {
     id: "medicine", verdict: "consult", symptom: null,
     keywords: { ja: ["薬", "頭痛薬", "かぜ薬", "下剤", "痛み止め"], ko: ["약", "두통약", "감기약", "변비약", "진통제"] },
     q: { ja: "市販の薬を飲んでもいい？", ko: "시판약 먹어도 돼?" },
@@ -685,6 +839,9 @@ export function validate() {
   MISSIONS.forEach((m) => { chk({ ...m.t, src: m.src }, `mission.${m.id}`); chk(m.papa, `mission.${m.id}.papa`); });
   PERIOD_FLAGS.forEach((f, i) => chk({ ...f.t, src: f.src }, `flag[${i}]`));
   for (let w = 4; w <= 40; w++) if (missionsOf(w).some((m) => !m)) errors.push(`missions week${w}`);
+  EXERCISE.how.forEach((x, i) => chk(x, `exercise[${i}]`)); chk(EXERCISE.stop, "exercise.stop");
+  COMPARE.forEach((r) => { chk(r.name, `compare.${r.id}`); ["jp", "kr", "us"].forEach((c) => r[c] && chk(r[c], `compare.${r.id}.${c}`)); });
+  STUDIES.forEach((x) => { chk(x.title, `study.${x.id}`); chk({ ...x.body, src: x.src }, `study.${x.id}.body`); });
   return errors;
 }
 const unionSrc = (items) => [...new Set(items.flatMap((i) => i.src || []))];
@@ -737,12 +894,17 @@ const UI = {
   mission: { ja: "赤ちゃんのための今週のミッション", ko: "아기를 위한 이번 주 미션" },
   saved: { ja: "チェックはこのスマホに保存されます（夫婦で共有はされません）。", ko: "체크는 이 휴대폰에만 저장됩니다(부부 간 공유는 안 됨)." },
   symFrom: { ja: (w) => `症状ガイドは${w}週のサンプルを表示しています`, ko: (w) => `증상 가이드는 ${w}주 샘플을 보여 줍니다` },
+  exercise: { ja: "今週の運動（目標 週150分）", ko: "이번 주 운동(목표 주 150분)" },
+  exEarly: { ja: "つわりなどで体調が悪い日は無理をしないでください。", ko: "입덧 등으로 컨디션이 나쁜 날은 무리하지 마세요." },
+  compare: { ja: "国別の基準をくらべる", ko: "나라별 기준 비교" },
+  compareNote: { ja: "日本の基準を優先し、韓国・米国は参考です。国によって数字が違うことがあります。", ko: "일본 기준을 우선하고 한국·미국은 참고입니다. 나라마다 숫자가 다를 수 있어요." },
+  study: { ja: "やさしい研究のはなし", ko: "쉽게 읽는 연구 이야기" },
   preparing: { ja: "この週のデータは準備中です。近いサンプル週をご覧ください。", ko: "이 주차 데이터는 준비 중입니다. 가까운 샘플 주차를 보세요." },
   disclaimer: {
     ja: "この試作アプリは情報提供のためのもので、診断や治療の代わりにはなりません。気になる症状は必ず主治医・助産師に相談してください。",
     ko: "이 시제품 앱은 정보 제공용이며 진단·치료를 대신하지 않습니다. 걱정되는 증상은 반드시 주치의·조산사와 상담하세요.",
   },
-  sample: { ja: "赤ちゃん・やること・受診サインは4〜40週すべて。症状ガイドと今週のポイントは8・12・18・24・32・37週のサンプル。", ko: "아기·할 일·병원 신호는 4~40주 전부. 증상 가이드와 이번 주 포인트는 8·12·18·24·32·37주 샘플." },
+  sample: { ja: "赤ちゃん・やること・運動・研究・受診サインは4〜40週すべて。症状ガイドと今週のポイントは8・12・18・24・32・37週のサンプル。", ko: "아기·할 일·운동·연구·병원 신호는 4~40주 전부. 증상 가이드와 이번 주 포인트는 8·12·18·24·32·37주 샘플." },
 };
 const SECTION_KEYS = ["cause", "good", "caution", "activity", "visit"];
 const SECTION_ICON = { cause: CircleHelp, good: Leaf, caution: Ban, activity: Footprints, visit: Stethoscope };
@@ -1188,6 +1350,82 @@ function TodoCard({ week, lang, checks, toggle }) {
   );
 }
 
+
+function ExerciseCard({ week, lang, checks, setVal }) {
+  const k = `ex@${week}`, min = Number(checks[k] || 0), pct = Math.min(100, (min / EXERCISE.goal) * 100);
+  const items = [...EXERCISE.how, EXERCISE.stop];
+  const ids = unionSrc(items);
+  const add = (d) => setVal(k, Math.max(0, min + d));
+  return (
+    <Card title={<T v={UI.exercise} lang={lang} />} icon={Footprints}>
+      <div className="rounded-2xl p-3 mb-3" style={{ background: C.sageSoft }}>
+        <div className="flex items-baseline gap-1">
+          <span className="text-[30px] font-bold leading-none">{min}</span><span className="text-[14px] font-semibold">/ {EXERCISE.goal} {lang === "ko" ? "분" : "分"}</span>
+          <span className="ml-auto text-[12px]" style={{ color: C.sub }}>{lang === "ko" ? `${week}주 기록` : `${week}週の記録`}</span>
+        </div>
+        <div className="h-2.5 rounded-full mt-2 bg-white"><div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: pct >= 100 ? C.coral : C.sage }} /></div>
+        <div className="flex gap-2 mt-3">
+          {[10, 30].map((d) => <button key={d} onClick={() => add(d)} className="flex-1 h-11 rounded-full font-semibold text-white" style={{ background: C.sage }}>+{d}{lang === "ko" ? "분" : "分"}</button>)}
+          <button onClick={() => add(-10)} className="w-16 h-11 rounded-full font-semibold" style={{ background: "#fff", color: C.sub, border: `1px solid ${C.line}` }} aria-label="minus 10">−10</button>
+        </div>
+        {week <= 15 && <p className="text-[12px] mt-2" style={{ color: C.sub }}><T v={UI.exEarly} lang={lang} /></p>}
+      </div>
+      <ItemList items={EXERCISE.how} ids={ids} lang={lang} dot={C.sage} />
+      <div className="mt-3 rounded-2xl p-3 text-[14px] leading-relaxed flex gap-2" style={{ background: C.coralSoft, color: "#8E3524" }}>
+        <TriangleAlert size={17} className="shrink-0 mt-0.5" style={{ color: C.coral }} aria-hidden />
+        <div><T v={EXERCISE.stop} lang={lang} /><span className="text-[10px] align-super ml-0.5">[{ids.indexOf("mtb") + 1}]</span></div>
+      </div>
+      <SourceBox ids={ids} lang={lang} />
+    </Card>
+  );
+}
+
+const FLAGS3 = [{ id: "jp", ja: "日本", ko: "일본" }, { id: "kr", ja: "韓国", ko: "한국" }, { id: "us", ja: "米国", ko: "미국" }];
+function CompareCard({ lang }) {
+  const [c, setC] = useState("jp");
+  const rows = COMPARE.filter((r) => r[c]);
+  const ids = unionSrc(rows.map((r) => r[c]));
+  return (
+    <Card title={<T v={UI.compare} lang={lang} />} icon={Info}>
+      <p className="text-[12px] mb-2" style={{ color: C.sub }}><T v={UI.compareNote} lang={lang} /></p>
+      <div className="grid grid-cols-3 gap-1 rounded-full p-1 mb-2" style={{ background: C.line }} role="tablist">
+        {FLAGS3.map((f) => (
+          <button key={f.id} role="tab" aria-selected={c === f.id} onClick={() => setC(f.id)} className="h-9 rounded-full text-[13px] font-semibold"
+            style={c === f.id ? { background: C.card, color: C.sage } : { color: C.sub }}>{lang === "ko" ? f.ko : f.ja}{lang === "both" ? ` ${f.ko}` : ""}</button>
+        ))}
+      </div>
+      <dl>
+        {rows.map((r) => (
+          <div key={r.id} className="py-2" style={{ borderTop: `1px solid ${C.line}` }}>
+            <dt className="text-[13px] font-bold" style={{ color: C.sage }}><T v={r.name} lang={lang === "both" ? "ja" : lang} /></dt>
+            <dd className="m-0 text-[15px] leading-relaxed"><T v={r[c]} lang={lang} /><span className="text-[10px] align-super ml-0.5" style={{ color: C.sub }}>[{r[c].src.map((x) => ids.indexOf(x) + 1).join(",")}]</span></dd>
+          </div>
+        ))}
+      </dl>
+      <SourceBox ids={ids} lang={lang} />
+    </Card>
+  );
+}
+
+function StudyCard({ week, lang }) {
+  const list = STUDIES.filter((x) => week >= x.from && week <= x.to);
+  if (!list.length) return null;
+  const ids = unionSrc(list);
+  return (
+    <Card title={<T v={UI.study} lang={lang} />} icon={BookOpen}>
+      <div className="space-y-3">
+        {list.map((x) => (
+          <div key={x.id} className="rounded-2xl p-3" style={{ background: "#F7F2EA" }}>
+            <div className="font-bold text-[15px] leading-snug"><T v={x.title} lang={lang} /></div>
+            <p className="mt-1 text-[14px] leading-relaxed m-0"><T v={x.body} lang={lang} /><span className="text-[10px] align-super ml-0.5" style={{ color: C.sub }}>[{x.src.map((s) => ids.indexOf(s) + 1).join(",")}]</span></p>
+          </div>
+        ))}
+      </div>
+      <SourceBox ids={ids} lang={lang} />
+    </Card>
+  );
+}
+
 // 어떤 오류가 나도 하얀 화면 대신 안내 카드를 보여 주고, 주차·언어를 바꾸면 자동 복구
 class ErrorBoundary extends React.Component {
   constructor(p) { super(p); this.state = { err: null }; }
@@ -1220,7 +1458,9 @@ export default function App() {
   const detailRef = useRef(null);
   const swipeX = useRef(0);
   const [checks, setChecks] = useState(() => { try { return JSON.parse(localStorage.getItem("pg-checks") || "{}"); } catch { return {}; } });
-  const toggle = (k) => setChecks((c) => { const n = { ...c, [k]: !c[k] }; if (!n[k]) delete n[k]; try { localStorage.setItem("pg-checks", JSON.stringify(n)); } catch {} return n; });
+  const saveChecks = (n) => { try { localStorage.setItem("pg-checks", JSON.stringify(n)); } catch {} return n; };
+  const toggle = (k) => setChecks((c) => { const n = { ...c, [k]: !c[k] }; if (!n[k]) delete n[k]; return saveChecks(n); });
+  const setVal = (k, v) => setChecks((c) => { const n = { ...c, [k]: v }; if (!v) delete n[k]; return saveChecks(n); });
 
   useEffect(() => store.set("pg-lang", lang), [lang]);
   const data = WEEKS.find((w) => w.week === week);
@@ -1300,6 +1540,9 @@ export default function App() {
           <BabyCard week={week} lang={lang} />
           <FlagsCard week={week} lang={lang} />
           <TodoCard week={week} lang={lang} checks={checks} toggle={toggle} />
+          <ExerciseCard week={week} lang={lang} checks={checks} setVal={setVal} />
+          <StudyCard week={week} lang={lang} />
+          <CompareCard lang={lang} />
 
           {data && (
             <section className="rounded-3xl p-4" style={{ background: C.card, border: `1px solid ${C.line}` }}>
