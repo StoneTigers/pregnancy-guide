@@ -1233,6 +1233,11 @@ const UI = {
   compare: { ja: "国別の基準をくらべる", ko: "나라별 기준 비교" },
   compareNote: { ja: "日本の基準を優先し、韓国・米国は参考です。国によって数字が違うことがあります。", ko: "일본 기준을 우선하고 한국·미국은 참고입니다. 나라마다 숫자가 다를 수 있어요." },
   study: { ja: "やさしい研究のはなし", ko: "쉽게 읽는 연구 이야기" },
+  more: { ja: "もっと知る（研究・今週のポイント）", ko: "더 알기(연구·이번 주 포인트)" },
+  exShort: { ja: "今週の運動", ko: "이번 주 운동" },
+  tapMore: { ja: "タップで詳しく", ko: "눌러서 자세히" },
+  allDone: { ja: "今週の分はぜんぶ完了！", ko: "이번 주 할 일 모두 완료!" },
+  flagsN: { ja: (n) => `${n}件 · タップで確認`, ko: (n) => `${n}개 · 눌러서 확인` },
   preparing: { ja: "この週のデータは準備中です。近いサンプル週をご覧ください。", ko: "이 주차 데이터는 준비 중입니다. 가까운 샘플 주차를 보세요." },
   disclaimer: {
     ja: "この試作アプリは情報提供のためのもので、診断や治療の代わりにはなりません。気になる症状は必ず主治医・助産師に相談してください。",
@@ -1868,6 +1873,81 @@ export function pageSources(week, points) {
     ...EXERCISE.how, EXERCISE.stop, ...studies, ...(points || [])]);
 }
 
+// ── 一目で見る要約（B案）：2×2のタイル＋行。タップで下から詳細シート ──
+function Tile({ id, open, tone = C.sage, label, children, wide }) {
+  return (
+    <button data-tile={id} onClick={() => open(id)} className={`text-left rounded-3xl p-3.5 min-h-[124px] flex flex-col ${wide ? "col-span-2 min-h-0" : ""}`}
+      style={{ background: C.card, border: `1px solid ${C.line}` }}>
+      <span className="text-[12px] font-bold flex items-center gap-1" style={{ color: tone }}>{label}</span>
+      {children}
+    </button>
+  );
+}
+const clamp = (n) => ({ display: "-webkit-box", WebkitLineClamp: n, WebkitBoxOrient: "vertical", overflow: "hidden" });
+function Summary({ week, lang, checks, data, open }) {
+  const L = (v) => pick(v, lang);
+  const size = SIZE[week], efw = EFW[week], wk = WEEKLY[week] || {};
+  const flags = PERIOD_FLAGS.filter((f) => week >= f.from && week <= f.to);
+  const wife = tasksOf(week, "wife"), papa = tasksOf(week, "papa");
+  const dn = (l) => l.filter((x) => checks[x.k]).length;
+  const next = (l) => l.find((x) => !checks[x.k]);
+  const ex = Number(checks[`ex@${week}`] || 0);
+  const nStudy = STUDIES.filter((x) => week >= x.from && week <= x.to).length + (data ? 1 : 0);
+  const Prog = ({ l, tone }) => (
+    <>
+      <span className="text-[24px] font-bold leading-tight mt-1">{dn(l)}<span className="text-[15px]" style={{ color: C.sub }}>/{l.length}</span></span>
+      <span className="text-[12px] leading-snug mt-0.5" style={{ ...clamp(2), color: C.sub }}>{next(l) ? L(next(l).text) : L(UI.allDone)}</span>
+      <span className="mt-auto pt-2 block"><span className="block h-1.5 rounded-full" style={{ background: C.line }}><span className="block h-full rounded-full" style={{ width: `${l.length ? (dn(l) / l.length) * 100 : 0}%`, background: tone }} /></span></span>
+    </>
+  );
+  return (
+    <div className="space-y-2.5">
+      {flags.length > 0 && (
+        <button data-tile="flags" onClick={() => open("flags")} className="w-full text-left rounded-3xl px-4 py-3 flex items-center gap-2" style={{ background: "#FFF8F5", border: `1px solid ${C.coral}` }}>
+          <Stethoscope size={18} style={{ color: C.coral }} aria-hidden className="shrink-0" />
+          <span className="flex-1 min-w-0">
+            <span className="block text-[14px] font-bold" style={{ color: "#8E3524" }}>{L(UI.flags)}</span>
+            <span className="block text-[12px]" style={{ ...clamp(1), color: "#8E3524" }}>{L(flags[0].t)}</span>
+          </span>
+          <span className="text-[11px] shrink-0" style={{ color: C.coral }}>{lang === "ko" ? UI.flagsN.ko(flags.length) : UI.flagsN.ja(flags.length)}</span>
+        </button>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+        <Tile id="baby" open={open} label={<><Baby size={14} aria-hidden />{L(UI.baby)}</>}>
+          {size && <span className="text-[24px] font-bold leading-tight mt-1">{size[0]}</span>}
+          <span className="text-[12px]" style={{ color: C.sub }}>{`${size ? (lang === "ko" ? `${size[2]}만 해요` : `${size[1]}くらい`) : ""}${efw ? ` · ${efw[1].toLocaleString()}g` : ""}`}</span>
+          {wk.baby?.[1] && <span className="text-[12px] leading-snug mt-1" style={clamp(2)}>{L(wk.baby[1])}</span>}
+        </Tile>
+        <Tile id="body" open={open} tone={C.coral} label={<><HeartPulse size={14} aria-hidden />{L(UI.body)}</>}>
+          {wk.body?.[0] && <span className="text-[14px] font-semibold leading-snug mt-1" style={clamp(2)}>{L(wk.body[0])}</span>}
+          {wk.body?.[1] && <span className="text-[12px] leading-snug mt-1" style={{ ...clamp(2), color: C.sub }}>{L(wk.body[1])}</span>}
+        </Tile>
+        <Tile id="wife" open={open} label={<><ListChecks size={14} aria-hidden />{L(UI.wife)}</>}><Prog l={wife} tone={C.sage} /></Tile>
+        <Tile id="papa" open={open} tone={C.coral} label={<><HandHeart size={14} aria-hidden />{L(UI.papa)}</>}><Prog l={papa} tone={C.coral} /></Tile>
+        <Tile id="exercise" open={open} wide label={<><Footprints size={14} aria-hidden />{L(UI.exShort)}<span className="ml-auto font-semibold" style={{ color: C.sub }}>{ex} / {EXERCISE.goal}{lang === "ko" ? "분" : "分"}</span></>}>
+          <span className="mt-2 block h-1.5 rounded-full" style={{ background: C.line }}><span className="block h-full rounded-full" style={{ width: `${Math.min(100, (ex / EXERCISE.goal) * 100)}%`, background: C.sage }} /></span>
+        </Tile>
+        {nStudy > 0 && <Tile id="more" open={open} wide label={<><BookOpen size={14} aria-hidden />{L(UI.more)}<span className="ml-auto font-semibold" style={{ color: C.sub }}>{nStudy}</span></>} />}
+      </div>
+      <p className="text-[11px] text-center" style={{ color: C.sub }}>{L(UI.tapMore)}</p>
+    </div>
+  );
+}
+function DetailSheet({ lang, onClose, children }) {
+  useEffect(() => { const k = (e) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center" style={{ background: "rgba(46,42,38,.35)" }} onClick={onClose}>
+      <div role="dialog" aria-label="detail" className="w-full max-w-[430px] rounded-t-[28px] max-h-[86vh] overflow-y-auto pb-8" style={{ background: C.bg }} onClick={(e) => e.stopPropagation()}>
+        <div className="sticky top-0 z-10 flex items-center px-4 pt-3 pb-2" style={{ background: C.bg }}>
+          <div className="mx-auto w-10 h-1.5 rounded-full" style={{ background: C.line }} />
+          <button onClick={onClose} aria-label="close detail" className="absolute right-3 top-2 w-10 h-10 grid place-items-center rounded-full" style={{ background: C.card }}><X size={18} /></button>
+        </div>
+        <div className="px-3 pt-2">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 // 어떤 오류가 나도 하얀 화면 대신 안내 카드를 보여 주고, 주차·언어를 바꾸면 자동 복구
 class ErrorBoundary extends React.Component {
   constructor(p) { super(p); this.state = { err: null }; }
@@ -1896,6 +1976,7 @@ export default function App() {
   const [symptom, setSymptom] = useState(null);
   const [sheet, setSheet] = useState(null); // null | 'voice' | 'text'
   const [showSos, setShowSos] = useState(false);
+  const [detail, setDetail] = useState(null); // 要約タイルから開く詳細シート
   const errors = useMemo(validate, []);
   const detailRef = useRef(null);
   const swipeX = useRef(0);
@@ -1911,7 +1992,7 @@ export default function App() {
   const L = (v) => pick(v, lang);
   const pageIds = useMemo(() => pageSources(week, data?.points), [week, data]);
 
-  const chooseWeek = (w) => { setWeek(w); setSymptom(null); };
+  const chooseWeek = (w) => { setWeek(w); setSymptom(null); setDetail(null); };
   const choosePeriod = (pid) => { const first = WEEKS.find((w) => periodOf(w.week).id === pid); if (first) chooseWeek(first.week); };
   const openSymptom = (id) => { setSheet(null); setSymptom(id); setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); };
   const samePeriod = sampleWeeks.filter((w) => periodOf(w).id === period);
@@ -1959,7 +2040,7 @@ export default function App() {
           )}
 
           {/* Hero */}
-          <section className="rounded-3xl p-4 flex items-center gap-4" style={{ background: C.card, border: `1px solid ${C.line}`, touchAction: "pan-y" }}
+          <section className="rounded-3xl px-4 py-3 flex items-center gap-4" style={{ background: C.card, border: `1px solid ${C.line}`, touchAction: "pan-y" }}
             onTouchStart={(e) => (swipeX.current = e.touches[0].clientX)}
             onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - swipeX.current; if (Math.abs(dx) > 50) chooseWeek(Math.min(40, Math.max(4, week + (dx < 0 ? 1 : -1)))); }}>
             <WeekRing week={week} />
@@ -1968,7 +2049,6 @@ export default function App() {
               <div className="text-[28px] font-bold leading-tight">{wkLabel(week)}</div>
               <div className="text-[15px]" style={{ color: C.sub }}>{moLabel(week)}</div>
               {lang === "both" && <div className="text-[12px]" style={{ color: "#9A9187" }}>{UI.week.ko(week)} · {UI.month.ko(monthOf(week))}</div>}
-              <div className="text-[11px] mt-1" style={{ color: "#B8AFA4" }}>{L(UI.swipe)}</div>
             </div>
           </section>
 
@@ -1981,21 +2061,28 @@ export default function App() {
           {showSos && <EmergencyCard lang={lang} />}
 
           <SrcCtx.Provider value={pageIds}>
-          <BabyCard week={week} lang={lang} />
-          <FlagsCard week={week} lang={lang} />
-          <BodyCard week={week} lang={lang} />
-          <TaskCard week={week} lang={lang} checks={checks} toggle={toggle} who="wife" />
-          <TaskCard week={week} lang={lang} checks={checks} toggle={toggle} who="papa" />
-          <ExerciseCard week={week} lang={lang} checks={checks} setVal={setVal} />
-          <StudyCard week={week} lang={lang} />
-
-          {data && (
-            <section className="rounded-3xl p-4" style={{ background: C.card, border: `1px solid ${C.line}` }}>
-              <h2 className="text-[17px] font-bold mb-2"><T v={UI.points} lang={lang} /></h2>
-              <ItemList items={data.points} ids={pageIds} lang={lang} dot={C.sage} />
-            </section>
+          <Summary week={week} lang={lang} checks={checks} data={data} open={setDetail} />
+          {detail && (
+            <DetailSheet lang={lang} onClose={() => setDetail(null)}>
+              {detail === "baby" && <BabyCard week={week} lang={lang} />}
+              {detail === "flags" && <FlagsCard week={week} lang={lang} />}
+              {detail === "body" && <BodyCard week={week} lang={lang} />}
+              {detail === "wife" && <TaskCard week={week} lang={lang} checks={checks} toggle={toggle} who="wife" />}
+              {detail === "papa" && <TaskCard week={week} lang={lang} checks={checks} toggle={toggle} who="papa" />}
+              {detail === "exercise" && <ExerciseCard week={week} lang={lang} checks={checks} setVal={setVal} />}
+              {detail === "more" && (
+                <div className="space-y-3">
+                  <StudyCard week={week} lang={lang} />
+                  {data && (
+                    <section className="rounded-3xl p-4" style={{ background: C.card, border: `1px solid ${C.line}` }}>
+                      <h2 className="text-[17px] font-bold mb-2"><T v={UI.points} lang={lang} /></h2>
+                      <ItemList items={data.points} ids={pageIds} lang={lang} dot={C.sage} />
+                    </section>
+                  )}
+                </div>
+              )}
+            </DetailSheet>
           )}
-
           </SrcCtx.Provider>
 
           {/* 症状チップ */}

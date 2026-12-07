@@ -31,7 +31,7 @@ async function step(desc, fn) {
   if (l < 200 || errs.length) {
     console.log(`BLANK after: ${seq.join(" -> ")}\n  root text length=${l}\n  ` + errs.join("\n  ").slice(0, 6000));
     await page.screenshot({ path: "/tmp/pw/translate-blank.png" });
-    await browser.close(); process.exit(0);
+    await browser.close(); process.exit(1);
   }
 }
 const chips = () => page.locator("main .grid.grid-cols-2 button");
@@ -44,7 +44,13 @@ for (const lang of ["日本語", "한국어", "日/韓"]) {
     const n = await chips().count();
     for (let i = 0; i < n; i++) await step(`symptom #${i}`, () => chips().nth(i).click());
     await step(`next arrow`, async () => { const b = page.locator('[aria-label="next week"]'); if (!(await b.isDisabled())) await b.click(); });
-    await step(`tick first checkbox`, () => page.locator("main li button").first().click({ timeout: 3000 }));
+    for (const t of ["baby", "body", "wife", "papa", "exercise"]) {
+      await step(`open tile ${t}`, () => page.locator(`[data-tile="${t}"]`).click({ timeout: 3000 }));
+      if (t === "wife" || t === "papa") await step(`tick first ${t} checkbox`, () => page.locator('[role="dialog"] li button').first().click({ timeout: 3000 }));
+      await step(`close tile ${t}`, () => page.locator('[aria-label="close detail"]').click({ timeout: 3000 }));
+    }
+    await step(`open wife then change week`, () => page.locator('[data-tile="wife"]').click({ timeout: 3000 }));
+    await step(`escape`, () => page.keyboard.press("Escape"));
   }
   await step(`SOS toggle`, () => page.locator("main > button").first().click());
   for (const i of [0, 1, 2, 1, 0]) await step(`period tab ${i}`, () => page.locator("header .grid button").nth(i).click());

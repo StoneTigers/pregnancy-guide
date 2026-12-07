@@ -100,13 +100,23 @@ for (const lang of ["日本語", "한국어", "日/韓"]) {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await settle();
     await clickWeek(Math.min(40, w + 5));
   }
-  // tick checkboxes then change weeks
+  // summary tiles (B layout): open every tile's detail sheet, tick boxes inside, close; also change week while a sheet is open
   for (let w = 4; w <= 40; w++) {
     await clickWeek(w);
-    const boxes = page.locator("main li button"); // TodoCard checkboxes (unchecked ones have no aria-pressed attr)
-    const n = await boxes.count();
-    for (let i = 0; i < n; i += 2) await boxes.nth(i).click();
-    await settle(); await check(`ticked ${Math.ceil(n / 2)} boxes at week ${w}`);
+    const tiles = await page.locator("[data-tile]").evaluateAll((els) => els.map((e) => e.dataset.tile));
+    for (const t of tiles) {
+      await page.locator(`[data-tile="${t}"]`).click(); await settle(); await check(`open tile ${t} at week ${w}`);
+      if (t === "wife" || t === "papa") {
+        const boxes = page.locator('[role="dialog"] li button');
+        const n = await boxes.count();
+        for (let i = 0; i < n; i += 2) await boxes.nth(i).click();
+        await settle(); await check(`ticked ${Math.ceil(n / 2)} ${t} boxes at week ${w}`);
+      }
+      if (t === "exercise") { await page.locator('[role="dialog"] button', { hasText: "+10" }).click(); await settle(); await check(`exercise +10 at week ${w}`); }
+      await page.locator('[aria-label="close detail"]').click(); await settle(); await check(`close tile ${t} at week ${w}`);
+    }
+    await page.locator('[data-tile="baby"]').click(); await settle();
+    await page.keyboard.press("Escape"); await settle(); await check(`escape closes sheet at week ${w}`);
   }
   // open AskSheet, close, change week
   await page.locator("nav button").first().click(); await settle(); await check("open text sheet");
